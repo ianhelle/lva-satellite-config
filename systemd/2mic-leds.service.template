@@ -1,0 +1,15 @@
+[Unit]
+Description=ReSpeaker 2-Mic LEDs for Linux Voice Assistant
+Wants=network-online.target
+After=network-online.target linux-voice-assistant.service
+
+[Service]
+Type=simple
+User=__LINUX_USER__
+WorkingDirectory=/home/__LINUX_USER__/lva-leds
+ExecStart=/home/__LINUX_USER__/lva-leds/.venv/bin/python3 /home/__LINUX_USER__/lva-leds/2mic_lva_leds.py --uri ws://__PERIPHERAL_HOST__:__PERIPHERAL_PORT__ --led-brightness __LED_BRIGHTNESS__
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

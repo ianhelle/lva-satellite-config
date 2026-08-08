@@ -1,0 +1,7 @@
+config/satellite.env
+*.local
+*.log
+__pycache__/
+.venv/
+# Uncomment if wake word files should stay local:
+# wakewords/
